@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useCallback } from "@/context/callbackContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Copy, Phone, X, ArrowRight, Shield, Lock, Sparkles, Loader2 } from "lucide-react";
+import { Check, Copy, Phone, X, ArrowRight, Shield, Lock, Sparkles, Loader2, ExternalLink } from "lucide-react";
 import { useAuth } from "@/context/authContext";
 import { useRazorpay } from "@/hooks/useRazorpay";
 import { getAccessToken } from "@/lib/auth/tokenStore";
@@ -156,6 +156,9 @@ const plans = [
  Displayed on every card with a copy-to-clipboard button
 ───────────────────────────────────────────────────────── */
 const OFFER_CODE = "OFFERITR";
+
+/* Placeholder URL — replace with actual Google Forms link */
+const EARLY_BIRD_GOOGLE_FORM_URL = "#";
 
 /* ─────────────────────────────────────────────────────────
  COPY CODE BUTTON
@@ -361,6 +364,62 @@ export default function ITRPlans() {
           <p className="text-gray-400 max-w-md mx-auto text-xs sm:text-sm leading-relaxed">
             Every plan includes a dedicated Chartered Accountant. Choose based on your income complexity.
           </p>
+        </motion.div>
+
+        {/* ── Early Bird Google Form Horizontal Tab ────────── */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
+          className="mb-8 sm:mb-10 rounded-2xl border border-brand-red/20 bg-gradient-to-r from-rose-50/90 via-white to-amber-50/70 px-5 py-4 sm:px-7 sm:py-5 shadow-[0_8px_30px_rgba(192,57,43,0.08)]"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-red text-white">
+                  <Sparkles className="w-3 h-3" />
+                  Early Bird Discount
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red">
+                  Upcoming Year ITR Filing with Lawizer
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h4 className="text-base sm:text-lg font-extrabold text-brand-navy">
+                  Early Bird Discount on ITR for Upcoming Year with Lawizer
+                </h4>
+                <div className="inline-flex items-baseline gap-2">
+                  <span className="text-sm font-bold text-gray-400 line-through">
+                    ₹2,499
+                  </span>
+                  <span className="text-xl sm:text-2xl font-black text-brand-red">
+                    ₹999<sup className="text-xs font-bold ml-0.5">*</sup>
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-[11px] sm:text-xs font-medium text-gray-500">
+                * T&amp;C: Salaried individuals only exc capital gains
+              </p>
+            </div>
+
+            <a
+              href={EARLY_BIRD_GOOGLE_FORM_URL}
+              target={EARLY_BIRD_GOOGLE_FORM_URL === "#" ? undefined : "_blank"}
+              rel={EARLY_BIRD_GOOGLE_FORM_URL === "#" ? undefined : "noopener noreferrer"}
+              onClick={(e) => {
+                if (EARLY_BIRD_GOOGLE_FORM_URL === "#") {
+                  e.preventDefault();
+                  toast.info("Early Bird Google Form link placeholder — update EARLY_BIRD_GOOGLE_FORM_URL with your form URL.");
+                }
+              }}
+              className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-br from-brand-red to-brand-red-light text-white text-xs sm:text-sm font-bold shadow-[0_6px_20px_rgba(192,57,43,0.3)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
+            >
+              <span>Claim Early Bird Offer</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
+            </a>
+          </div>
         </motion.div>
 
         {/* ── Plan cards grid ──────────────────────────────── */}

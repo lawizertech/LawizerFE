@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/client/home/whatsapp-button";
 import { WhyLawizerSection } from "@/components/client/home/why-lawizer-section";
 import { CTABannerSection } from "@/components/client/home/cta-banner-section";
 import { TalkToFounderSection } from "@/components/client/home/talk-to-founder-section";
+import { NgoWorkSection } from "@/components/client/home/ngo-work-section";
 import { LandingBackground } from "@/components/client/home/landing-background";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       <TrustSection />
       <ServicesSection />
       <TalkToFounderSection />
+      <NgoWorkSection />
       <PopularServicesSection />
       <WhyLawizerSection />
       <CTABannerSection />

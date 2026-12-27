@@ -2,26 +2,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLivePrices } from "@/hooks/useLivePrices";
 import {
   Rocket,
   ShieldCheck,
   TrendingUp,
-  FileSignature,
-  Building2,
   ArrowRight,
-  Sparkles,
-  ChevronRight,
-  Building,
-  Scale,
-  Receipt,
-  FileCheck,
-  Building as BuildingIcon,
   HelpCircle,
 } from "lucide-react";
 
 // ─── types ───────────────────────────────────────────────────────────────────
-type Svc = { name: string; price: string; was: string; badge?: string; url: string };
+type Svc = { name: string; badge?: string; url: string };
 type Cat = { label: string; items: Svc[] };
 type Phase = {
   id: number;
@@ -44,7 +34,7 @@ type Phase = {
   cta: { bold: string; rest: string; btn: string; href: string };
 };
 
-// ─── real prices from actual service pages ───────────────────────────────────
+// ─── service phases ──────────────────────────────────────────────────────────
 const PHASES: Phase[] = [
   {
     id: 1,
@@ -75,43 +65,26 @@ const PHASES: Phase[] = [
         items: [
           {
             name: "Private Limited Company",
-            price: "₹999",
-            was: "₹4,999",
-            badge: "70% OFF",
             url: "/startup-businesslegal/startbusiness/PrivateLimitedCompanyPage",
           },
           {
             name: "One Person Company (OPC)",
-            price: "₹999",
-            was: "₹2,999",
-            badge: "67% OFF",
             url: "/startup-businesslegal/startbusiness/OnePersonCompanyPage",
           },
           {
             name: "Limited Liability Partnership",
-            price: "₹999",
-            was: "₹3,999",
-            badge: "Save ₹2,500",
             url: "/startup-businesslegal/startbusiness/LLPPage",
           },
           {
             name: "Startup India Registration",
-            price: "₹999",
-            was: "₹2,499",
-            badge: "60% OFF",
             url: "/startup-businesslegal/startbusiness/StartupIndiaRegistrationPage",
           },
           {
             name: "GST Registration",
-            price: "₹999",
-            was: "₹1,999",
-            badge: "50% OFF",
             url: "/startup-businesslegal/startbusiness/GSTRegistrationPage",
           },
           {
             name: "Section 8 Company (NGO)",
-            price: "₹999",
-            was: "₹17,999+",
             url: "/startup-businesslegal/startbusiness/Section8NGOCompanyPage",
           },
         ],
@@ -147,21 +120,15 @@ const PHASES: Phase[] = [
         items: [
           {
             name: "Trademark Registration",
-            price: "₹999",
-            was: "₹2,999",
             badge: "Most Popular",
             url: "/startup-businesslegal/protectbusiness/TrademarkRegistrationPage",
           },
           {
             name: "Trademark Objection Reply",
-            price: "₹1,499",
-            was: "₹3,999",
             url: "/startup-businesslegal/protectbusiness/TrademarkObjectionReplyPage",
           },
           {
             name: "Copyright Registration",
-            price: "₹2,499",
-            was: "₹5,999",
             url: "/startup-businesslegal/protectbusiness/CopyrightRegistrationPage",
           },
         ],
@@ -171,20 +138,14 @@ const PHASES: Phase[] = [
         items: [
           {
             name: "Co-Founder Agreement",
-            price: "₹1,499",
-            was: "₹3,999",
             url: "/documentation/co-founder-agreement",
           },
           {
             name: "Partnership Deed",
-            price: "₹1,499",
-            was: "₹3,999",
             url: "/startup-businesslegal/startbusiness/PartnershipFirmPage",
           },
           {
             name: "Non-Disclosure Agreement (NDA)",
-            price: "₹999",
-            was: "₹2,499",
             url: "/startup-businesslegal/protectbusiness/NDADraftingPage",
           },
         ],
@@ -220,21 +181,15 @@ const PHASES: Phase[] = [
         items: [
           {
             name: "FSSAI Registration",
-            price: "₹999",
-            was: "₹1,999",
             url: "/startup-businesslegal/growbusiness/FSSAIRegistrationPage",
           },
           {
             name: "ISO Certification",
-            price: "₹1,499",
-            was: "₹2,999",
             badge: "International",
             url: "/startup-businesslegal/growbusiness/ISOCertificationPage",
           },
           {
             name: "MSME Udhyam Registration",
-            price: "₹499",
-            was: "₹1,499",
             url: "/startup-businesslegal/growbusiness/MSMEUdhyamRegistrationPage",
           },
         ],
@@ -244,22 +199,14 @@ const PHASES: Phase[] = [
         items: [
           {
             name: "GST Return Filing",
-            price: "₹499",
-            was: "₹1,499",
-            badge: "Per Month",
             url: "/startup-businesslegal/managebusiness/GstReturnFilingPage",
           },
           {
             name: "Annual Compliance Calendar",
-            price: "₹999",
-            was: "₹7,999/yr",
-            badge: "Save up to 25%",
             url: "/compliance/annual",
           },
           {
             name: "Income Tax Return (ITR)",
-            price: "₹499",
-            was: "₹1,999+",
             url: "/itr",
           },
         ],
@@ -269,7 +216,7 @@ const PHASES: Phase[] = [
 ];
 
 // ─── Mobile accordion item ────────────────────────────────────────────────────
-function MobilePhaseAccordion({ phase, isOpen, onToggle, prices, loading }: { phase: Phase; isOpen: boolean; onToggle: () => void; prices: any; loading: boolean; }) {
+function MobilePhaseAccordion({ phase, isOpen, onToggle }: { phase: Phase; isOpen: boolean; onToggle: () => void; }) {
   const total = phase.categories.reduce((n, c) => n + c.items.length, 0);
   return (
     <div className={`mob-accordion-item ${isOpen ? "mob-accordion-open" : ""}`} style={{ borderColor: isOpen ? phase.accent : undefined }}>
@@ -288,7 +235,7 @@ function MobilePhaseAccordion({ phase, isOpen, onToggle, prices, loading }: { ph
           <div>
             <span className="mob-accordion-phase block" style={{ color: phase.accent }}>Phase {phase.id}</span>
             <span className="mob-accordion-label block text-sm font-bold text-slate-800">{phase.label}</span>
-            <span className="mob-accordion-count text-[11px] text-slate-400 font-semibold">{total} services</span>
+            <span className="mob-accordion-count text-[11px] text-slate-400 font-semibold">{total} services · All Services @ Rs 999</span>
           </div>
         </div>
         <motion.span
@@ -324,7 +271,7 @@ function MobilePhaseAccordion({ phase, isOpen, onToggle, prices, loading }: { ph
                   {/* service rows */}
                   <div className="flex flex-col gap-2">
                     {cat.items.map((svc) => (
-                      <MobileSvcRow key={svc.url} svc={svc} phase={phase} prices={prices} loading={loading} />
+                      <MobileSvcRow key={svc.url} svc={svc} phase={phase} />
                     ))}
                   </div>
                 </div>
@@ -346,10 +293,7 @@ function MobilePhaseAccordion({ phase, isOpen, onToggle, prices, loading }: { ph
 }
 
 // ─── Mobile service row (touch-optimised, no hover) ───────────────────────────
-function MobileSvcRow({ svc, phase, prices, loading }: { svc: Svc; phase: Phase; prices: any; loading: boolean; }) {
-  const slug = svc.url.split("/").pop();
-  const price = slug && prices[slug]?.price ? prices[slug].price : svc.price;
-  const was = slug && prices[slug]?.originalPrice ? prices[slug].originalPrice : svc.was;
+function MobileSvcRow({ svc, phase }: { svc: Svc; phase: Phase; }) {
   return (
     <Link href={svc.url} className="mob-svc-row group block">
       <div className="flex flex-col gap-1 w-full">
@@ -368,20 +312,12 @@ function MobileSvcRow({ svc, phase, prices, loading }: { svc: Svc; phase: Phase;
             </span>
           )}
         </div>
-        <div className="flex justify-between items-end w-full mt-2">
+        <div className="flex justify-between items-center w-full mt-1.5">
           <div className="flex items-center gap-1.5 text-[10.5px] font-bold tracking-widest text-[#8A90A2] uppercase">
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: phase.accent, opacity: 0.7 }} />
             Explore
           </div>
-          <div className="mob-svc-prices flex items-center gap-2">
-            <span className="mob-svc-was text-[12px] text-[#A0AABF] line-through font-semibold">{was}</span>
-            <span 
-              className="mob-svc-price text-[15px] font-extrabold tracking-tight px-3 py-1 rounded-[10px]" 
-              style={{ background: `${phase.accent}12`, color: phase.accent }}
-            >
-              {price}*
-            </span>
-          </div>
+          <ArrowRight className="w-4 h-4 shrink-0" style={{ color: phase.accent }} />
         </div>
       </div>
     </Link>
@@ -394,7 +330,6 @@ export default function ServicesSection() {
   // Mobile accordion: which phase is open (-1 = none)
   const [mobileOpen, setMobileOpen] = useState<number>(0);
   const phase = PHASES[active];
-  const { prices, loading } = useLivePrices();
 
   const toggleMobile = (i: number) => setMobileOpen(prev => prev === i ? -1 : i);
 
@@ -420,8 +355,11 @@ export default function ServicesSection() {
             </h2>
 
             <p className="text-[15px] lg:text-[17px] text-gray-600 leading-7 max-w-[520px] mx-auto">
-              Pick a phase and explore all your services, with real prices, real pages, one click away.
+              Pick a phase and explore all your services, real pages, one click away.
             </p>
+            <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fef2f3] border border-brand-red/25 text-brand-red text-xs sm:text-sm font-extrabold tracking-wide shadow-xs">
+              <span>All Services @ Rs 999</span>
+            </div>
           </motion.div>
 
           {/* ── DESKTOP TABS (lg+) ────────────────────────────────── */}
@@ -459,10 +397,6 @@ export default function ServicesSection() {
               })}
             </div>
 
-            <p style={{ fontSize:11, color:"#9CA3AF", marginBottom:28, marginTop:-16, paddingLeft:4 }}>
-              * T&amp;C applied. Prices shown are indicative and may vary based on requirements.
-            </p>
-
             <AnimatePresence mode="wait">
               <motion.div
                 key={phase.key}
@@ -494,14 +428,19 @@ export default function ServicesSection() {
                     </div>
                   </div>
                   
-                  {/* View All button */}
-                  <Link 
-                    href={phase.cta.href} 
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-xl no-underline text-xs font-bold transition-all duration-200 hover:bg-black shadow-sm shrink-0"
-                  >
-                    <span>View All Services</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  {/* Price badge + View All button */}
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className={`px-3.5 py-1.5 rounded-full bg-white border ${phase.tw.borderHover} ${phase.tw.text} text-xs font-extrabold tracking-wide shadow-xs`}>
+                      All Services @ Rs 999
+                    </span>
+                    <Link 
+                      href={phase.cta.href} 
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-xl no-underline text-xs font-bold transition-all duration-200 hover:bg-black shadow-sm shrink-0"
+                    >
+                      <span>View All Services</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Categories Grid Container */}
@@ -525,7 +464,7 @@ export default function ServicesSection() {
 
                       {/* Services list grid */}
                       <div className="ls-grid">
-                        {cat.items.map((svc) => <SvcRow key={svc.url} svc={svc} phase={phase} prices={prices} loading={loading} />)}
+                        {cat.items.map((svc) => <SvcRow key={svc.url} svc={svc} phase={phase} />)}
                       </div>
                     </motion.div>
                   ))}
@@ -556,7 +495,6 @@ export default function ServicesSection() {
 
           {/* ── MOBILE + TABLET ACCORDION (< lg) ─────────────────── */}
           <div className="lg:hidden">
-            <p className="text-[11px] text-gray-400 mb-4">* T&amp;C applied. Prices shown are indicative and may vary.</p>
             <div className="flex flex-col gap-3">
               {PHASES.map((p, i) => (
                 <MobilePhaseAccordion
@@ -564,8 +502,6 @@ export default function ServicesSection() {
                   phase={p}
                   isOpen={mobileOpen === i}
                   onToggle={() => toggleMobile(i)}
-                  prices={prices}
-                  loading={loading}
                 />
               ))}
             </div>
@@ -578,16 +514,10 @@ export default function ServicesSection() {
 }
 
 // ─── service row ──────────────────────────────────────────────────────────────
-function SvcRow({ svc, phase, prices, loading }: { svc: Svc; phase: Phase; prices: any; loading: boolean; }) {
-  const [hov, setHov] = useState(false);
-  const slug = svc.url.split("/").pop();
-  const price = slug && prices[slug]?.price ? prices[slug].price : svc.price;
-  const was = slug && prices[slug]?.originalPrice ? prices[slug].originalPrice : svc.was;
+function SvcRow({ svc, phase }: { svc: Svc; phase: Phase; }) {
   return (
     <Link
       href={svc.url}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
       className="flex items-center gap-3 px-5 py-4 bg-slate-50/40 hover:bg-white border border-slate-100 rounded-2xl no-underline hover:shadow-[0_8px_24px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden group"
     >
       {/* Dynamic left edge bar */}
@@ -603,37 +533,16 @@ function SvcRow({ svc, phase, prices, loading }: { svc: Svc; phase: Phase; price
         {svc.name}
       </span>
 
-      {/* Badge / Discount */}
+      {/* Badge */}
       {svc.badge && (
         <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-100/50 uppercase tracking-wide shrink-0 whitespace-nowrap">
           {svc.badge}
         </span>
       )}
 
-      {/* Price block */}
-      <span className="flex flex-col items-end shrink-0 ml-1.5 gap-0.5">
-        {/* was price */}
-        {was && (
-          <span className="text-[10px] text-slate-350 line-through font-semibold leading-none tracking-wide">
-            {was}
-          </span>
-        )}
-        {/* real price chip */}
-        <span 
-          className="inline-flex items-baseline gap-0.5 px-2.5 py-1 rounded-lg transition-all duration-200"
-          style={{ 
-            backgroundColor: hov ? phase.accent : `${phase.accent}12`, 
-            color: hov ? "#fff" : phase.accent 
-          }}
-        >
-          <span className="text-[13px] font-black leading-none">{price}</span>
-          <span className="text-[9px] font-black leading-none ml-0.5">*</span>
-        </span>
-      </span>
-
-      {/* Arrow right sliding in on hover */}
+      {/* Arrow right */}
       <ArrowRight
-        className={`w-3.5 h-3.5 shrink-0 transition-all duration-200 opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0`}
+        className="w-4 h-4 shrink-0 transition-all duration-200 opacity-50 -translate-x-0.5 group-hover:opacity-100 group-hover:translate-x-0.5"
         style={{ color: phase.accent }}
       />
     </Link>
